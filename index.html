@@ -30,13 +30,15 @@
     <div id="surprise">
         <h1>بحبك يا لوكه ❤️🫰</h1>
         <img src="https://i.ibb.co/v4m0YhG/1000340511.jpg" alt="الملكة ملك">
+        
         <div class="love-text">
             ملوكه ؟ احنا اه لسه عارفين بعض بس انتى انسانه تتحبى بسرعه و عندك قبول يا حبيبتي ♥️ 
             و إن شاء الله نكمل مع بعض للنهايه ♥️😍
             بحبك يا لوكه ♥️🫰
         </div>
+
         <audio id="music" loop>
-            <source src="https://www.mboxdrive.com/Bahaa_Sultan_Ana_Bahebak.mp3" type="audio/mpeg">
+            <source src="https://files.catbox.moe/kswiut.mp3" type="audio/mpeg">
         </audio>
     </div>
 
@@ -48,8 +50,13 @@
             if(d == "1" && m == "1") {
                 document.getElementById('login').style.display = 'none';
                 document.getElementById('surprise').style.display = 'block';
-                audio.play();
-            } else { alert("ركزي في التاريخ يا ملوكة 😉❤️"); }
+                // محاولة تشغيل الصوت
+                audio.play().catch(function(error) {
+                    console.log("Audio play failed: ", error);
+                });
+            } else {
+                alert("ركزي في التاريخ يا ملوكة 😉❤️");
+            }
         }
     </script>
 </body>
