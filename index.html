@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>إلى ملوكة ❤️</title>
     <style>
-        body { background-color: #fff0f3; text-align: center; font-family: 'Arial', sans-serif; margin: 0; padding-top: 50px; }
-        .box { background: white; padding: 30px; border-radius: 20px; display: inline-block; box-shadow: 0 10px 20px rgba(0,0,0,0.1); width: 85%; max-width: 400px; border: 1px solid #ffccd5; }
+        body { background-color: #fff5f7; text-align: center; font-family: 'Arial', sans-serif; margin: 0; padding-top: 50px; }
+        .box { background: white; padding: 30px; border-radius: 20px; display: inline-block; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 85%; max-width: 400px; border: 2px solid #ffccd5; }
         h1 { color: #ff4d6d; }
-        input { width: 80%; padding: 12px; margin: 10px; border: 2px solid #ff4d6d; border-radius: 10px; text-align: center; font-size: 16px; outline: none; }
-        button { background: #ff4d6d; color: white; border: none; padding: 12px 25px; border-radius: 25px; cursor: pointer; font-size: 18px; font-weight: bold; margin-top: 10px; }
-        #surprise { display: none; padding: 20px; animation: fadeIn 2s; }
-        img { width: 100%; border-radius: 20px; border: 5px solid #ff4d6d; margin: 20px 0; }
-        .love-text { font-size: 19px; color: #444; line-height: 1.6; font-weight: bold; white-space: pre-line; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        input { width: 80%; padding: 12px; margin: 10px; border: 2px solid #ff4d6d; border-radius: 10px; text-align: center; font-size: 18px; outline: none; }
+        button { background: #ff4d6d; color: white; border: none; padding: 12px 30px; border-radius: 25px; cursor: pointer; font-size: 20px; font-weight: bold; margin-top: 15px; }
+        #surprise { display: none; padding: 20px; animation: fadeIn 1.5s; }
+        img { width: 100%; max-width: 320px; border-radius: 20px; border: 5px solid #ff4d6d; margin: 20px 0; }
+        .love-text { font-size: 20px; color: #444; line-height: 1.7; font-weight: bold; white-space: pre-line; background: #fff; padding: 15px; border-radius: 15px; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
 <body>
@@ -28,7 +28,8 @@
     </div>
 
     <div id="surprise">
-        <h1>بحبك يا لوكه ❤️🫰</h1>
+        <h1 style="color: #ff4d6d;">بحبك يا لوكه ❤️🫰</h1>
+        
         <img src="https://i.ibb.co/v4m0YhG/1000340511.jpg" alt="الملكة ملك">
         
         <div class="love-text">
@@ -37,8 +38,8 @@
             بحبك يا لوكه ♥️🫰
         </div>
 
-        <audio id="music" loop>
-            <source src="https://files.catbox.moe/kswiut.mp3" type="audio/mpeg">
+        <audio id="music" loop preload="auto">
+            <source src="https://files.catbox.moe/6v3c01.mp3" type="audio/mpeg">
         </audio>
     </div>
 
@@ -50,10 +51,16 @@
             if(d == "1" && m == "1") {
                 document.getElementById('login').style.display = 'none';
                 document.getElementById('surprise').style.display = 'block';
-                // محاولة تشغيل الصوت
-                audio.play().catch(function(error) {
-                    console.log("Audio play failed: ", error);
-                });
+                
+                // تشغيل الأغنية فوراً
+                var playPromise = audio.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(_ => {
+                        console.log("Audio started!");
+                    }).catch(error => {
+                        console.log("Audio play error: " + error);
+                    });
+                }
             } else {
                 alert("ركزي في التاريخ يا ملوكة 😉❤️");
             }
