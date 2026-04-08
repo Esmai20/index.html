@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى ملوكة ❤️</title>
+    <style>
+        body { background-color: #fff0f3; text-align: center; font-family: 'Arial', sans-serif; margin: 0; padding-top: 50px; }
+        .box { background: white; padding: 30px; border-radius: 20px; display: inline-block; box-shadow: 0 10px 20px rgba(0,0,0,0.1); width: 85%; max-width: 400px; border: 1px solid #ffccd5; }
+        h1 { color: #ff4d6d; }
+        input { width: 80%; padding: 12px; margin: 10px; border: 2px solid #ff4d6d; border-radius: 10px; text-align: center; font-size: 16px; outline: none; }
+        button { background: #ff4d6d; color: white; border: none; padding: 12px 25px; border-radius: 25px; cursor: pointer; font-size: 18px; font-weight: bold; margin-top: 10px; }
+        #surprise { display: none; padding: 20px; animation: fadeIn 2s; }
+        img { width: 100%; border-radius: 20px; border: 5px solid #ff4d6d; margin: 20px 0; }
+        .love-text { font-size: 19px; color: #444; line-height: 1.6; font-weight: bold; white-space: pre-line; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="box" id="login">
+        <h1>يا ملوكة ❤️</h1>
+        <p>دخلي التاريخ اللي جمعنا (1/1) 😉</p>
+        <input type="number" id="day" placeholder="اليوم">
+        <input type="number" id="month" placeholder="الشهر">
+        <br>
+        <button onclick="openLove()">افتحي يا نوري 💌</button>
+    </div>
+
+    <div id="surprise">
+        <h1>بحبك يا لوكه ❤️🫰</h1>
+        <img src="https://i.ibb.co/v4m0YhG/1000340511.jpg" alt="الملكة ملك">
+        <div class="love-text">
+            ملوكه ؟ احنا اه لسه عارفين بعض بس انتى انسانه تتحبى بسرعه و عندك قبول يا حبيبتي ♥️ 
+            و إن شاء الله نكمل مع بعض للنهايه ♥️😍
+            بحبك يا لوكه ♥️🫰
+        </div>
+        <audio id="music" loop>
+            <source src="https://www.mboxdrive.com/Bahaa_Sultan_Ana_Bahebak.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        function openLove() {
+            var d = document.getElementById('day').value;
+            var m = document.getElementById('month').value;
+            var audio = document.getElementById('music');
+            if(d == "1" && m == "1") {
+                document.getElementById('login').style.display = 'none';
+                document.getElementById('surprise').style.display = 'block';
+                audio.play();
+            } else { alert("ركزي في التاريخ يا ملوكة 😉❤️"); }
+        }
+    </script>
+</body>
+</html>
